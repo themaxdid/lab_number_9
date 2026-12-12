@@ -1,4 +1,4 @@
-#pragma once 
+#pragma once
 
 struct Node {
     Node* next;
@@ -6,8 +6,8 @@ struct Node {
 };
 
 void Add(Node* head, int value);
-void PushBack(Node* head, int value);
 void Clear(Node* head);
+void PrintReverseRecursive(Node* p);
 void Print(Node* head);
 
 bool isPalindrome(int n);
