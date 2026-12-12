@@ -14,15 +14,23 @@ int main() {
     Node* head = new Node;
     head->next = nullptr;
 
-    int n;
+    int n = 0;
     std::cout << "Enter count of numbers: ";
-    std::cin >> n;
+    if (!(std::cin >> n) || n < 0) {
+        std::cout << "Invalid count" << std::endl;
+        delete head;
+        return 0;
+    }
 
-    std::cout << "Enter natural numbers: ";
-    for (int i = 0; i < n; ++i) {
-        int val;
-        std::cin >> val;
-        PushBack(head, val);
+    if (n > 0) {
+        std::cout << "Enter natural numbers: ";
+        int val = 0;
+        while (n > 0 && (std::cin >> val)) {
+            if (val > 0) {
+                Add(head, val);
+                --n;
+            }
+        }
     }
 
     if (!hasPalindrome(head)) {
