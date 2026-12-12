@@ -1,4 +1,4 @@
-#include "functions.hpp" 
+#include "list.hpp"
 #include <iostream>
 #include <cmath>
 
@@ -7,14 +7,6 @@ void Add(Node* head, int value) {
     p->value = value;
     p->next = head->next;
     head->next = p;
-}
-
-void PushBack(Node* head, int value) {
-    Node* p = head;
-    while (p->next != nullptr) {
-        p = p->next;
-    }
-    Add(p, value);
 }
 
 void Clear(Node* head) {
@@ -27,12 +19,20 @@ void Clear(Node* head) {
     head->next = nullptr;
 }
 
-void Print(Node* head) {
-    Node* p = head->next;
-    while (p != nullptr) {
-        std::cout << p->value << " ";
-        p = p->next;
+void PrintReverseRecursive(Node* p) {
+    if (p == nullptr) {
+        return;
     }
+    PrintReverseRecursive(p->next);
+    std::cout << p->value << " ";
+}
+
+void Print(Node* head) {
+    if (head->next == nullptr) {
+        std::cout << "List is empty" << std::endl;
+        return;
+    }
+    PrintReverseRecursive(head->next);
     std::cout << std::endl;
 }
 
@@ -80,7 +80,7 @@ void SortDescending(Node* head) {
         Node* p = head->next;
 
         while (p->next != nullptr) {
-            if (p->value < p->next->value) {
+            if (p->value > p->next->value) {
                 int tmp = p->value;
                 p->value = p->next->value;
                 p->next->value = tmp;
